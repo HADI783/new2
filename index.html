@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Prompt Minds – Multi Tool Hub</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+  <div id="app" class="app">
+    <header class="topbar">
+      <div class="topbar-left">
+        <div class="logo" id="logo">
+          <div class="logo-mark" aria-hidden="true"></div>
+          <div class="logo-text"><strong>Prompt Minds</strong><span>Multi Tool Hub</span></div>
+        </div>
+      </div>
+      <nav class="topnav" role="navigation" aria-label="Main navigation">
+        <a href="#" class="navlink">Home</a>
+        <a href="#tools" class="navlink">Tools</a>
+        <a href="#about" class="navlink">About</a>
+        <a href="#contact" class="navlink">Contact</a>
+      </nav>
+      <div class="topbar-right">
+        <button id="dirToggle" class="btn small">RTL</button>
+        <button id="hamburger" class="hamburger" aria-label="Open menu" aria-expanded="false">☰</button>
+      </div>
+    </header>
+
+    <div class="layout">
+      <aside class="sidebar" id="sidebar" aria-label="Tools sidebar">
+        <div class="sidebar-inner">
+          <div class="sidebar-section">
+            <h4>PDF Tools</h4>
+            <ul class="tool-list" id="pdf-tools">
+              <!-- PDF tool items will be injected by JS -->
+            </ul>
+          </div>
+          <div class="sidebar-section">
+            <h4>Image Tools</h4>
+            <ul class="tool-list" id="image-tools"></ul>
+          </div>
+          <div class="sidebar-section">
+            <h4>Utility Tools</h4>
+            <ul class="tool-list" id="utility-tools"></ul>
+          </div>
+        </div>
+      </aside>
+
+      <main class="main">
+        <section class="hero">
+          <div class="hero-left">
+            <h1>The Most Powerful PDF, Image & AI Toolkit Ever Built</h1>
+            <p class="muted">Convert, edit, organize and preview — all in a futuristic, dark neon UI. Frontend-only demos; backend hooks documented in README.</p>
+            <div class="hero-ctas">
+              <button class="btn primary" id="startEditing">Start Editing</button>
+              <button class="btn ghost" id="exploreTools">Explore Tools</button>
+              <button class="btn" id="createFlipbook">Create Flipbook</button>
+            </div>
+            <div class="hero-stats">
+              <div>120+ tools</div>
+              <div>Flipbook</div>
+              <div>AI placeholders</div>
+            </div>
+          </div>
+          <div class="hero-right">
+            <img src="assets/img/reference.png" alt="reference" class="hero-image" />
+          </div>
+        </section>
+
+        <section id="tools" class="tools-section">
+          <div class="section-head">
+            <h2>Tools</h2>
+            <div class="filter-row">
+              <input id="search" placeholder="Search tools..." class="search" />
+              <select id="categoryFilter" class="select">
+                <option value="all">All</option>
+                <option value="pdf">PDF</option>
+                <option value="image">Image</option>
+                <option value="utility">Utility</option>
+              </select>
+            </div>
+          </div>
+          <div id="toolsGrid" class="tools-grid" aria-live="polite"></div>
+        </section>
+
+        <section id="about" class="about">
+          <h3>About Prompt Minds</h3>
+          <p class="muted">A frontend-only, static demo of a multi-tool hub. Replace the simulated tool endpoints with real backends or WASM libraries for production.</p>
+        </section>
+
+      </main>
+    </div>
+
+    <footer class="footer">
+      <div>© 2025 Prompt Minds. All Rights Reserved.</div>
+      <div class="footer-links"><a href="#">Privacy Policy</a> | <a href="#">Terms</a> | <a href="#">Contact</a></div>
+    </footer>
+
+    <!-- Modal system -->
+    <div id="modal" class="modal" role="dialog" aria-hidden="true" aria-modal="true">
+      <div class="modal-panel" role="document">
+        <button id="modalClose" class="modal-close" aria-label="Close">✕</button>
+        <div id="modalContent"></div>
+      </div>
+    </div>
+
+    <!-- Toast -->
+    <div id="toast" class="toast" aria-live="polite"></div>
+
+  </div>
+
+  <script src="assets/js/script.js"></script>
+</body>
+</html>
